@@ -26,11 +26,13 @@ Le thème sombre est le défaut ; un thème clair est disponible dans les param�
 Prérequis : Node.js 18 ou plus (Node 20 recommandé).
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
 L'application est servie sur `http://localhost:3001`.
+
+Le fichier `package-lock.json` n'est pas versionné : `npm install` le crée localement à partir de `package.json`.
 
 Autres commandes :
 
@@ -56,7 +58,8 @@ Aucun secret n'est stocké dans le dépôt. Les jetons de session sont gardés d
 src/
   main.jsx                 point d'entrée (fournisseurs : langue, thème, toasts, dialogues, session)
   App.jsx                  routes publiques et protégées
-  styles.css               système visuel « Aurore » (thèmes sombre et clair)
+  styles.css               point d'entrée des styles (importe les deux fichiers ci-dessous)
+  styles/                  système visuel « Aurore » : base, composants, page Infinity, pages, responsive
   components/              mise en page, composants d'interface, bouton Google
   infinity/                rendu de la page Notos Infinity envoyée par le serveur
   lib/
