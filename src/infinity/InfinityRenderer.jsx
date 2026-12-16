@@ -439,7 +439,9 @@ function ComboControl({ entry, pick }) {
   return (
     <button type="button" className={`select inf-combo ${node.dis ? "dim" : ""}`} disabled={Boolean(node.dis)} onClick={open} style={{ textAlign: "left", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
       <span className="truncate">{selected || "…"}</span>
-      <Icon name="chevronDown" size={15} />
+      <span className="inf-combo-chev">
+        <Icon name="chevronDown" size={15} />
+      </span>
     </button>
   );
 }
@@ -500,11 +502,14 @@ function ButtonControl({ entry }) {
   const node = effective(store, raw);
   const { icon, label } = splitEmojiIcon(node.tx);
   const wide = Boolean(entry.wide);
-  const accent = node.bc && !isMutedColor(node.bc);
+  const lower = (label || "").toLowerCase();
+  const stop = /arrêter|arreter|stop|désactiver|desactiver|supprimer|delete/.test(lower);
+  const start = /démarrer|demarrer|start|lancer|connecter|activer/.test(lower);
+  const kind = stop ? "danger" : start ? "primary" : colorKind(node.bc);
   return (
     <button
       type="button"
-      className={`inf-btn ${wide ? "wide" : ""} ${node.dis ? "dim" : ""} ${accent ? "" : "available"}`}
+      className={`inf-btn ${wide ? "wide" : ""} ${node.dis ? "dim" : ""} ${kind || "available"}`}
       disabled={Boolean(node.dis)}
       onClick={() => send(raw, { k: "click" })}
     >
@@ -514,9 +519,10 @@ function ButtonControl({ entry }) {
   );
 }
 
-function isMutedColor(color) {
+/** Classe visuelle d'un bouton d'après sa couleur serveur (rouge = arrêt, vert = action). */
+function colorKind(color) {
   const hex = /^#?([0-9a-f]{6})$/i.exec(color || "");
-  if (!hex) return true;
+  if (!hex) return null;
   const n = parseInt(hex[1], 16);
   const r = (n >> 16) & 255;
   const g = (n >> 8) & 255;
@@ -524,7 +530,10 @@ function isMutedColor(color) {
   const max = Math.max(r, g, b);
   const min = Math.min(r, g, b);
   const sat = max === 0 ? 0 : (max - min) / max;
-  return sat < 0.45 || max <= 40;
+  if (sat < 0.45 || max <= 40) return null;
+  if (r > g * 1.35 && r > b * 1.35) return "danger";
+  if (g >= r && g >= b) return "primary";
+  return "accent";
 }
 
 /* ------------------------------------------------------------------ */
@@ -654,11 +663,22 @@ function descriptorKey(descriptor, index) {
   return `${descriptor.kind}-${source}-${index}`;
 }
 
+function countActive(store, nodes) {
+  let count = 0;
+  for (const node of nodes) {
+    if ((node.t === "check" || node.t === "radio") && node.on > 0) count += 1;
+    const kids = store.kids.get(node.id);
+    if (kids && kids.length) count += countActive(store, kids);
+  }
+  return count;
+}
+
 function Section({ title, node, kids }) {
   const { t } = useI18n();
-  const { collapsed, toggleCollapse } = useRender();
+  const { store, collapsed, toggleCollapse } = useRender();
   const closed = collapsed.has(node.id);
   const { icon } = splitEmojiIcon(title);
+  const active = countActive(store, kids);
   return (
     <section className={`inf-section ${closed ? "closed" : ""} ${node.dis ? "dim" : ""}`}>
       <button type="button" className="inf-section-head" onClick={() => toggleCollapse(node.id, !closed)} aria-expanded={!closed}>
@@ -666,6 +686,12 @@ function Section({ title, node, kids }) {
           <Icon name={icon || "sliders"} size={18} />
         </span>
         <span className="inf-sec-title">{stripEmoji(title)}</span>
+        {active > 0 ? (
+          <span className="inf-sec-count" title={t("inf.activeOptions")}>
+            <Icon name="check" size={12} />
+            {active}
+          </span>
+        ) : null}
         {node.dis ? <span className="badge badge-muted">{t("inf.needsConnection")}</span> : null}
         <span className="chev">
           <Icon name="chevronUp" size={17} />
@@ -702,8 +728,17 @@ function Block({ node, inCard, depth = 0 }) {
     if (node.rows) return <RowsBlock node={node} />;
     return <ImageBlock node={node} />;
   }
-  // Nœud isolé : on le rend comme une ligne.
-  return <Rows kids={[node]} inCard />;
+  // Type inconnu (nouveau composant envoyé par le serveur) : on affiche ses enfants ou son texte.
+  const unknownKids = (store.kids.get(node.id) || []).filter(isVisible);
+  if (unknownKids.length) {
+    return (
+      <div className={`inf-group-card ${node.dis ? "dim" : ""}`}>
+        <Rows kids={unknownKids} inCard />
+      </div>
+    );
+  }
+  if ((node.tx || "").trim()) return <Rows kids={[{ ...node, t: "label" }]} inCard />;
+  return null;
 }
 
 function TabsBlock({ node }) {

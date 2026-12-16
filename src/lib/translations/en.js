@@ -304,6 +304,7 @@ export const en = {
   "inf.cancel": "Cancel",
   "inf.notification": "Notos Infinity",
   "inf.panel": "Settings",
+  "inf.activeOptions": "Enabled options",
 
   "classic.title": "BotFarm account {{igg}}",
   "classic.eyebrow": "Classic BotFarm",
