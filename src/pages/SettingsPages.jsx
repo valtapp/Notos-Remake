@@ -902,7 +902,7 @@ export function OrdersPage() {
                     </span>
                     <div>
                       <b>
-                        {t("orders.order")} #{order.id ?? order.orderId ?? order.reference ?? index + 1}
+                        {t("orders.order", { id: order.id ?? order.orderId ?? order.reference ?? index + 1 })}
                       </b>
                       <div className="small muted-3">
                         {order.description || order.plan || order.offer || order.product || "—"}

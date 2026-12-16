@@ -285,8 +285,8 @@ export function BankPage() {
     if (!ok) return;
     setArchiveBusy(true);
     try {
-      await bankApi.archive(id);
-      toast.success(t("bank.archived"));
+      const res = await bankApi.archive(id);
+      toast.success(t("bank.archived", { name: res?.name || res?.filename || res?.archive || "—" }));
       await loadArchives();
     } catch (err) {
       toast.error(errorMessage(err, t("common.error")));
@@ -363,7 +363,7 @@ export function BankPage() {
 
   return (
     <>
-      <BackHead eyebrow="BotFarm" title={t("bank.title")} sub={t("bank.subtitle")} igg={id}>
+      <BackHead eyebrow="BotFarm" title={t("bank.title", { igg: id })} sub={t("bank.subtitle")} igg={id}>
         <Button variant="outline" icon="refresh" onClick={load} loading={loading}>
           {t("bank.refresh")}
         </Button>
@@ -434,7 +434,7 @@ export function BankPage() {
                 </div>
                 <div className="form-grid">
                   <div className="span-1">
-                    <Input label={t("bank.prefix")} hint={t("bank.prefixHint")} value={cfg.cmdPrefix} maxLength={3} onChange={(event) => setCfgField("cmdPrefix", event.target.value)} />
+                    <Input label={t("bank.prefix")} hint={t("bank.prefixHint", { prefix: cfg.cmdPrefix })} value={cfg.cmdPrefix} maxLength={3} onChange={(event) => setCfgField("cmdPrefix", event.target.value)} />
                   </div>
                   <div className="span-1">
                     <Input label={t("bank.sendLimit")} hint={t("bank.sendLimitHint")} type="number" value={cfg.maxSendLimit} onChange={(event) => setCfgField("maxSendLimit", event.target.value)} />
@@ -491,7 +491,7 @@ export function BankPage() {
                           </div>
                           <div className="inline">
                             <Button variant="ghost" size="sm" icon="edit" onClick={() => setEditMember(member)}>
-                              {t("bank.resources")}
+                              {t("bank.resources", { name: member.AccountName || `#${userId}` })}
                             </Button>
                             <Switch label={t("bank.adminBadge")} checked={isAdmin} onChange={() => toggleAdmin(userId)} />
                             <button
@@ -662,7 +662,7 @@ export function BankPage() {
         </>
       )}
 
-      <Modal open={Boolean(editMember)} onClose={() => setEditMember(null)} title={editMember ? `${t("bank.resources")} · ${editMember.AccountName || editMember.UserID}` : ""}>
+      <Modal open={Boolean(editMember)} onClose={() => setEditMember(null)} title={editMember ? t("bank.resources", { name: editMember.AccountName || editMember.UserID }) : ""}>
         {editMember ? (
           <div className="stack-sm">
             <p className="small muted">{t("bank.maxResource")}</p>
@@ -776,7 +776,7 @@ export function SpeedPage() {
 
   return (
     <>
-      <BackHead eyebrow="BotFarm" title={t("speed.title")} sub={t("speed.subtitle")} igg={id} />
+      <BackHead eyebrow="BotFarm" title={t("speed.title", { igg: id })} sub={t("speed.subtitle")} igg={id} />
 
       {isBasic ? <Banner tone="warn" className="mb-2">{t("speed.basic")}</Banner> : null}
 
@@ -799,7 +799,7 @@ export function SpeedPage() {
           <Card>
             <div className="card-title" style={{ marginBottom: 14 }}>
               <Icon name="bolt" size={18} />
-              {t("speed.title")}
+              {t("speed.title", { igg: id })}
             </div>
             <div className="stack-sm">
               <Banner tone="info">{t("speed.info")}</Banner>
@@ -830,10 +830,10 @@ export function SpeedPage() {
                   <div className="inf-progress">
                     <span style={{ width: `${Math.min(100, preview.percent)}%` }} />
                   </div>
-                  <p className="small muted-3">{t("speed.previewNote")}</p>
+                  <p className="small muted-3">{t("speed.previewNote", { seconds: supply || "—" })}</p>
                 </div>
               ) : (
-                <p className="small muted-3">{t("speed.previewNote")}</p>
+                <p className="small muted-3">{t("speed.previewNote", { seconds: supply || "—" })}</p>
               )}
             </Card>
 
@@ -1051,7 +1051,7 @@ export function HuntStatsPage() {
 
   return (
     <>
-      <BackHead eyebrow="BotFarm" title={t("hunt.title")} sub={t("hunt.subtitle")} igg={id} />
+      <BackHead eyebrow="BotFarm" title={t("hunt.title", { igg: id })} sub={t("hunt.subtitle")} igg={id} />
 
       {isBasic ? <Banner tone="warn" className="mb-2">{t("hunt.basic")}</Banner> : null}
 
@@ -1075,7 +1075,7 @@ export function HuntStatsPage() {
             <Card>
               <div className="card-title" style={{ marginBottom: 14 }}>
                 <Icon name="target" size={18} />
-                {t("hunt.title")}
+                {t("hunt.title", { igg: id })}
               </div>
               <div className="stack-sm">
                 <Banner tone="info">{t("hunt.info")}</Banner>
@@ -1106,7 +1106,7 @@ export function HuntStatsPage() {
                 <div className="form-grid">
                   {form.pointGoalHunt.map((goal, index) => (
                     <div className="span-1" key={index}>
-                      <Input label={t("hunt.lvl", { n: index + 1 })} type="number" min={0} value={goal} onChange={(event) => setGoal(index, event.target.value)} />
+                      <Input label={t("hunt.lvl", { level: index + 1 })} type="number" min={0} value={goal} onChange={(event) => setGoal(index, event.target.value)} />
                     </div>
                   ))}
                   <div className="span-2">
@@ -1179,7 +1179,7 @@ export function HuntStatsPage() {
               <ol className="tutorial-list">
                 <li>{t("hunt.tutorial1")}</li>
                 <li>{t("hunt.tutorial2")}</li>
-                <li>{t("hunt.tutorial3")}</li>
+                <li>{t("hunt.tutorial3", { prefix: "!" })}</li>
               </ol>
               <div className="inline" style={{ marginTop: 12 }}>
                 <Button variant="ghost" size="sm" icon="external" onClick={() => window.open(DISCORD_BOT_INVITE, "_blank", "noopener,noreferrer")}>

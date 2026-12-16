@@ -16,6 +16,7 @@ function detectLanguage() {
 }
 
 function lookup(dict, key) {
+  if (dict && Object.prototype.hasOwnProperty.call(dict, key)) return dict[key];
   return key.split(".").reduce((acc, part) => (acc && typeof acc === "object" ? acc[part] : undefined), dict);
 }
 

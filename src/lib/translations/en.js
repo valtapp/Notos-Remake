@@ -541,6 +541,8 @@ export const en = {
   "transfer.noIncomingText": "Accounts given to you appear here until you accept them.",
   "transfer.pending": "Transfer pending",
   "transfer.pendingText": "Waiting for {{email}} to accept",
+  "transfer.noOutgoing": "No pending transfer",
+  "transfer.noOutgoingText": "Accounts you give away will appear here until the recipient accepts them.",
   "transfer.sendTo": "New owner email",
   "transfer.emailPh": "receiver@example.com",
   "transfer.receiveVia": "Receive my security code via",

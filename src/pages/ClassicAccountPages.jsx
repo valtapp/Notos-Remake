@@ -441,7 +441,7 @@ export function AddAccountPage() {
                     <button key={slot.id ?? index} type="button" className={`slot-btn ${String(slotId) === String(slot.id) ? "on" : ""}`} onClick={() => setSlotId(slot.id)}>
                       <span className="slot-radio">{String(slotId) === String(slot.id) ? <Icon name="check" size={13} /> : null}</span>
                       <span className="grow">
-                        <b>{t("addAccount.slotN", { n: index + 1 })}</b>
+                        <b>{t("addAccount.slotN", { id: slot.id ?? index + 1 })}</b>
                         {slot.expiresAt ? <span className="small muted-3"> · {t("addAccount.expiresOn", { date: formatShortDate(slot.expiresAt) })}</span> : null}
                       </span>
                       {String(slotId) === String(slot.id) ? <Badge tone="accent">{t("addAccount.use")}</Badge> : null}
@@ -523,7 +523,7 @@ export function AccountFormPage() {
       setForm(raw);
       setDirty(false);
     } catch (err) {
-      setLoadError(errorMessage(err, t("classic.configLoadError")));
+      setLoadError(t("classic.configLoadError", { error: errorMessage(err, t("common.unknown")) }));
     } finally {
       setLoading(false);
     }
@@ -672,7 +672,7 @@ export function AccountFormPage() {
           <Icon name="server" size={21} />
         </span>
         <div className="inf-title">
-          <div className="inf-name">{t("classic.title")} · {id}</div>
+          <div className="inf-name">{t("classic.title", { igg: id })}</div>
           <div className="inf-sub">
             <Badge tone={running ? "ok" : "muted"} dot pulse={running}>
               {running ? t("classic.running") : t("classic.stopped")}
@@ -944,7 +944,7 @@ export function BulkEditPage() {
       return;
     }
     const ok = await confirm({
-      title: t("bulk.pickConfirm"),
+      title: t("bulk.pickConfirm", { count: selectedAccounts.length }),
       message: t("bulk.pickConfirmText", { count: selectedAccounts.length, sections: selectedSections.length }),
       confirmLabel: t("bulk.apply"),
       cancelLabel: t("common.cancel"),
@@ -956,7 +956,7 @@ export function BulkEditPage() {
       if (res?.maintenanceMode) {
         await alert({ title: t("bulk.maintenance"), message: t("bulk.maintenanceText") });
       } else if (res?.failed && res.failed.length) {
-        await alert({ title: t("bulk.appliedPartial"), message: t("bulk.appliedPartialText", { ok: res.updated?.length ?? 0, failed: res.failed.length }) });
+        await alert({ title: t("bulk.appliedPartial", { success: res.updated?.length ?? 0, failed: res.failed.length }), message: t("bulk.appliedPartialText", { ok: res.updated?.length ?? 0, failed: res.failed.length }) });
       } else {
         toast.success(t("bulk.applied", { count: res?.updated?.length ?? selectedAccounts.length }));
       }
@@ -1106,7 +1106,7 @@ export function BulkEditPage() {
       {step === 3 ? (
         <>
           <Banner tone="info" className="mb-2">
-            {t("bulk.infoAccount", { count: selectedAccounts.length })}
+            {t("bulk.infoAccount", { name: accounts.find((acc) => String(classicId(acc)) === String(selectedAccounts[0]))?.name || selectedAccounts[0], count: selectedAccounts.length })}
           </Banner>
           <div className="stack-sm">
             {chosenSections.map((sec) => (

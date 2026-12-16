@@ -120,7 +120,7 @@ export function SharesPage() {
                             <div className="row-title">{person.userName || person.userEmail || `#${person.sharedWithUserId}`}</div>
                             <div className="row-sub">{person.userEmail}</div>
                           </div>
-                          <Badge tone="ok">{t("shares.sharedWith")}</Badge>
+                          {person.createdAt ? <Badge tone="ok">{t("shares.since", { date: formatShortDate(person.createdAt) })}</Badge> : null}
                         </div>
                       ))}
                     </div>
@@ -282,7 +282,7 @@ export function ShareDetailPage() {
               {t("shares.inviteTitle")}
             </div>
             <p className="small muted" style={{ marginBottom: 14 }}>
-              {t("shares.inviteText")}
+              {t("shares.inviteText", { account: account ? account.accountName || account.name || id : id })}
             </p>
             <form className="stack-sm" onSubmit={invite}>
               <Input label={t("shares.emailPh")} type="email" icon="mail" placeholder={t("shares.emailPh")} value={email} onChange={(event) => setEmail(event.target.value)} />
@@ -445,7 +445,7 @@ export function TransferPage() {
     try {
       const res = await transfersApi.initiate(String(classicId(selected)), email.trim(), code.trim());
       if (res && res.success === false) throw new Error(res.error || res.message || t("common.error"));
-      toast.success(t("transfer.sent"));
+      toast.success(t("transfer.sent", { email: email.trim() }));
       reset();
       await load();
     } catch (err) {
@@ -499,7 +499,7 @@ export function TransferPage() {
   const cancel = async (transfer) => {
     const ok = await confirm({
       title: t("transfer.cancel"),
-      message: t("transfer.cancelConfirm"),
+      message: t("transfer.cancelConfirm", { email: transfer.toEmail || transfer.toName || "—" }),
       confirmLabel: t("transfer.cancel"),
       cancelLabel: t("common.cancel"),
       danger: true,
@@ -662,7 +662,7 @@ export function TransferPage() {
               {t("transfer.pending")}
             </div>
             {outgoing.length === 0 ? (
-              <p className="small muted-3">{t("transfer.pendingText")}</p>
+              <p className="small muted-3">{t("transfer.noOutgoingText")}</p>
             ) : (
               <div className="stack-sm">
                 {outgoing.map((transfer) => {
@@ -712,7 +712,7 @@ export function TransferPage() {
                     <div>
                       <b>{transfer.accountName || transfer.accountIggId}</b>
                       <div className="small muted-3">
-                        IGG {transfer.accountIggId} · {t("transfer.from")} {transfer.fromName || transfer.fromEmail || "—"}
+                        IGG {transfer.accountIggId} · {t("transfer.from", { name: transfer.fromName || transfer.fromEmail || "—" })}
                       </div>
                     </div>
                   </div>

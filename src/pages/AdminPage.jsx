@@ -580,7 +580,7 @@ function MaintenanceTab({ t, toast, confirm }) {
             <div className="inline" style={{ justifyContent: "space-between" }}>
               <div>
                 <b>{t("admin.state")}</b>
-                <div className="small muted-3">{until ? `${t("admin.until")} ${formatShortDate(until)}` : t("admin.stateOff")}</div>
+                <div className="small muted-3">{until ? t("admin.until", { date: formatShortDate(until) }) : t("admin.stateOff")}</div>
               </div>
               <Badge tone={enabled ? "warn" : "ok"} dot>
                 {enabled ? t("admin.stateOn") : t("admin.stateOff")}

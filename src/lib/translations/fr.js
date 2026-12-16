@@ -541,6 +541,8 @@ export const fr = {
   "transfer.noIncomingText": "Les comptes qu'on vous cède apparaîtront ici tant que vous ne les avez pas acceptés.",
   "transfer.pending": "Transfert en attente",
   "transfer.pendingText": "En attente d'acceptation par {{email}}",
+  "transfer.noOutgoing": "Aucun transfert en attente",
+  "transfer.noOutgoingText": "Les comptes que vous cédez apparaîtront ici tant que le destinataire ne les a pas acceptés.",
   "transfer.sendTo": "Email du nouveau propriétaire",
   "transfer.emailPh": "destinataire@exemple.com",
   "transfer.receiveVia": "Recevoir mon code de sécurité via",
