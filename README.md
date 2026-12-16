@@ -37,9 +37,21 @@ Le fichier `package-lock.json` n'est pas versionné : `npm install` le crée loc
 Autres commandes :
 
 ```bash
-npm run build     # build de production dans dist/
-npm run preview   # sert le build sur le port 3001
+npm run build           # build de production pour GitHub Pages (/Notos-Remake/)
+npm run build:official  # build de production pour le site officiel app.notosapp.com (racine /)
+npm run preview         # sert le build sur le port 3001
 ```
+
+## Déployer sur le site officiel
+
+Le site officiel `https://app.notosapp.com` est servi par un serveur Express derrière Cloudflare.
+Pour le remplacer par cette interface :
+
+1. Lancer `npm run build:official`.
+2. Copier le contenu de `dist/` (`index.html`, `assets/`, `favicon.svg`) dans le dossier statique servi par le serveur Express de `app.notosapp.com`.
+3. Vérifier que le serveur renvoie `index.html` pour les routes inconnues (déjà le cas aujourd'hui).
+
+Sur ce domaine, la connexion Google et l'API fonctionnent sans réglage supplémentaire : l'origine `https://app.notosapp.com` est déjà autorisée.
 
 ## Configuration
 
@@ -76,6 +88,6 @@ public/                    icône du site
 ## Limites connues
 
 - L'API réelle n'a pas pu être testée depuis la machine de développement : la connexion et les écrans authentifiés restent à vérifier avec un compte de test.
-- La connexion Google dépend du domaine autorisé dans Google Cloud. Sur GitHub Pages, ajoutez `https://valtapp.github.io` dans les origines JavaScript autorisées du client OAuth `498805840811-5srrl3n2di99ei9j30g9s0h9lo7hrloh.apps.googleusercontent.com` (ou définissez la variable GitHub `VITE_GOOGLE_CLIENT_ID` avec un autre client). Sinon Google renvoie l'erreur 400 `origin_mismatch`.
+- La connexion Google dépend du domaine autorisé dans Google Cloud. Sur le site officiel `https://app.notosapp.com`, l'origine est déjà autorisée. Sur un autre domaine (GitHub Pages, prévisualisation), Google renvoie l'erreur 400 `origin_mismatch` : ajoutez l'origine dans le client OAuth `498805840811-5srrl3n2di99ei9j30g9s0h9lo7hrloh.apps.googleusercontent.com` ou définissez `VITE_GOOGLE_CLIENT_ID` avec un autre client.
 - Les réglages avancés BotFarm (recherche, quêtes GuildFest, missions d'extravagance, familiers) sont signalés dans le formulaire mais se modifient encore dans l'ancienne interface.
 - Le paiement et les offres renvoient vers `https://notosapp.com`.
