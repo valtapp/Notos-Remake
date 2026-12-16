@@ -76,6 +76,6 @@ public/                    icône du site
 ## Limites connues
 
 - L'API réelle n'a pas pu être testée depuis la machine de développement : la connexion et les écrans authentifiés restent à vérifier avec un compte de test.
-- La connexion Google dépend du domaine autorisé dans Google Cloud. Sur un autre domaine, le bouton affiche un repli.
+- La connexion Google dépend du domaine autorisé dans Google Cloud. Sur GitHub Pages, ajoutez `https://valtapp.github.io` dans les origines JavaScript autorisées du client OAuth `498805840811-5srrl3n2di99ei9j30g9s0h9lo7hrloh.apps.googleusercontent.com` (ou définissez la variable GitHub `VITE_GOOGLE_CLIENT_ID` avec un autre client). Sinon Google renvoie l'erreur 400 `origin_mismatch`.
 - Les réglages avancés BotFarm (recherche, quêtes GuildFest, missions d'extravagance, familiers) sont signalés dans le formulaire mais se modifient encore dans l'ancienne interface.
 - Le paiement et les offres renvoient vers `https://notosapp.com`.
