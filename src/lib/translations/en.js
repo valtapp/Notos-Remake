@@ -811,6 +811,7 @@ export const en = {
   "notfound.home": "Back to the console",
   "google.loadFailed": "Could not load Google sign-in.",
   "google.unavailable": "Google sign-in is not available on this domain.",
+  "google.usePassword": "Use your email and password. No password? Choose “Forgot password” to set one.",
 
   "inf.slotExpired": "Slot expired",
   "classic.today": "Today",

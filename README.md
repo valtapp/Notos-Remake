@@ -59,10 +59,12 @@ Copiez `.env.example` vers `.env` si vous devez changer une valeur.
 
 | Variable | Rôle | Défaut |
 | --- | --- | --- |
-| `VITE_API_URL` | Adresse de l'API NotosApp | `https://api.cremenormand.fr:3001` |
+| `VITE_API_URL` | Adresse de l'API NotosApp | `https://api.cremenormand.fr:3001` (sur GitHub Pages : proxy Supabase `https://fjhkgsmxvecnxoocdnbk.supabase.co/functions/v1/notos-api-proxy`) |
 | `VITE_GOOGLE_CLIENT_ID` | Identifiant client Google Sign-In | identifiant public du site d'origine |
 
 Aucun secret n'est stocké dans le dépôt. Les jetons de session sont gardés dans le `localStorage` du navigateur.
+
+Sur GitHub Pages, l'API NotosApp refuse les requêtes venant de `https://valtapp.github.io` (CORS). Le build GitHub Pages passe donc par une fonction Supabase (`notos-api-proxy`, projet `fjhkgsmxvecnxoocdnbk`) qui relaie les requêtes vers l'API et ajoute les en-têtes CORS. Son code est dans `supabase/functions/notos-api-proxy/index.ts`.
 
 ## Structure du projet
 
@@ -88,6 +90,6 @@ public/                    icône du site
 ## Limites connues
 
 - L'API réelle n'a pas pu être testée depuis la machine de développement : la connexion et les écrans authentifiés restent à vérifier avec un compte de test.
-- La connexion Google dépend du domaine autorisé dans Google Cloud. Sur le site officiel `https://app.notosapp.com`, l'origine est déjà autorisée. Sur un autre domaine (GitHub Pages, prévisualisation), Google renvoie l'erreur 400 `origin_mismatch` : ajoutez l'origine dans le client OAuth `498805840811-5srrl3n2di99ei9j30g9s0h9lo7hrloh.apps.googleusercontent.com` ou définissez `VITE_GOOGLE_CLIENT_ID` avec un autre client.
+- La connexion Google dépend du domaine autorisé dans Google Cloud. Sur le site officiel `https://app.notosapp.com`, l'origine est déjà autorisée. Sur un autre domaine (GitHub Pages, prévisualisation), Google renvoie l'erreur 400 `origin_mismatch` : ajoutez l'origine dans le client OAuth `498805840811-5srrl3n2di99ei9j30g9s0h9lo7hrloh.apps.googleusercontent.com` ou définissez `VITE_GOOGLE_CLIENT_ID` avec un autre client. Sur GitHub Pages, le bouton Google est remplacé par un message : connectez-vous avec l'e-mail et le mot de passe (ou « Mot de passe oublié » pour en définir un).
 - Les réglages avancés BotFarm (recherche, quêtes GuildFest, missions d'extravagance, familiers) sont signalés dans le formulaire mais se modifient encore dans l'ancienne interface.
 - Le paiement et les offres renvoient vers `https://notosapp.com`.

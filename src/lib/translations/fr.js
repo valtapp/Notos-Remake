@@ -811,6 +811,7 @@ export const fr = {
   "notfound.home": "Retour à la console",
   "google.loadFailed": "Impossible de charger la connexion Google.",
   "google.unavailable": "La connexion Google n'est pas disponible sur ce domaine.",
+  "google.usePassword": "Utilisez votre e-mail et votre mot de passe. Pas de mot de passe ? Choisissez « Mot de passe oublié » pour en définir un.",
 
   "inf.slotExpired": "Slot expiré",
   "classic.today": "Aujourd'hui",

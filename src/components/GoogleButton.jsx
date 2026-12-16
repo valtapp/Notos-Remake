@@ -6,6 +6,9 @@ import { Spinner } from "@/components/ui";
 const GSI_SRC = "https://accounts.google.com/gsi/client";
 const DEFAULT_CLIENT_ID = "498805840811-5srrl3n2di99ei9j30g9s0h9lo7hrloh.apps.googleusercontent.com";
 const CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || DEFAULT_CLIENT_ID;
+// Origines connues pour ne pas être autorisées dans Google Cloud : inutile de charger le bouton Google.
+const BLOCKED_HOSTS = new Set(["valtapp.github.io"]);
+const isBlockedHost = typeof window !== "undefined" && BLOCKED_HOSTS.has(window.location.hostname);
 
 let gsiPromise = null;
 function loadGsi() {
@@ -53,6 +56,7 @@ export function GoogleButton({ onCredential, text = "continue_with", disabled = 
   }, []);
 
   useEffect(() => {
+    if (isBlockedHost) return;
     let cancelled = false;
     loadGsi()
       .then(() => {
@@ -102,6 +106,16 @@ export function GoogleButton({ onCredential, text = "continue_with", disabled = 
       setError(t("google.unavailable"));
     }
   };
+
+  if (isBlockedHost) {
+    return (
+      <div className="stack-sm">
+        <span className="field-hint">
+          {t("google.unavailable")} {t("google.usePassword")}
+        </span>
+      </div>
+    );
+  }
 
   if (error) {
     return (
