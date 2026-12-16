@@ -1,1 +1,78 @@
-# Notos-Remake
+# Notos Remake — nouvelle interface NotosApp
+
+Nouvelle interface pour **NotosApp** (gestion de comptes Lords Mobile : Notos Infinity et BotFarm classique).
+Ce dépôt contient uniquement le front-end : une application React construite avec Vite.
+
+Le site d'origine (`https://app.notosapp.com`) est une application minifiée sans code source public.
+Cette interface a été reconstruite à partir des fichiers publics du site et appelle la même API :
+`https://api.cremenormand.fr:3001`.
+
+## Ce que contient l'application
+
+- **Connexion** : e-mail et mot de passe, Google, code Discord à 6 chiffres, inscription, mot de passe oublié.
+- **Accueil** : comptes Notos Infinity et comptes BotFarm classique, statistiques, recherche, démarrer / arrêter, suppression, transfert des anciens slots.
+- **Notos Infinity** : ajout d'un compte (IGG, Google, lien privé), écran principal piloté par le serveur (panneaux, onglets, tableaux, listes, champs, interrupteurs, journal paginé, images et icônes).
+- **BotFarm classique** : ajout d'un compte, configuration complète (23 sections), journal du bot, modification groupée.
+- **Outils** : banque, vitesse, statistiques de chasse.
+- **Social** : partages de comptes, transferts de propriété.
+- **Compte** : paramètres, Discord, notifications, import BotFarm, offres, paiement, commandes.
+- **Administration** : utilisateurs, comptes, licences, maintenance, Discord.
+
+L'interface est en français par défaut, avec un sélecteur français / anglais.
+Le thème sombre est le défaut ; un thème clair est disponible dans les paramètres.
+
+## Lancer l'application
+
+Prérequis : Node.js 18 ou plus (Node 20 recommandé).
+
+```bash
+npm ci
+npm run dev
+```
+
+L'application est servie sur `http://localhost:3001`.
+
+Autres commandes :
+
+```bash
+npm run build     # build de production dans dist/
+npm run preview   # sert le build sur le port 3001
+```
+
+## Configuration
+
+Copiez `.env.example` vers `.env` si vous devez changer une valeur.
+
+| Variable | Rôle | Défaut |
+| --- | --- | --- |
+| `VITE_API_URL` | Adresse de l'API NotosApp | `https://api.cremenormand.fr:3001` |
+| `VITE_GOOGLE_CLIENT_ID` | Identifiant client Google Sign-In | identifiant public du site d'origine |
+
+Aucun secret n'est stocké dans le dépôt. Les jetons de session sont gardés dans le `localStorage` du navigateur.
+
+## Structure du projet
+
+```
+src/
+  main.jsx                 point d'entrée (fournisseurs : langue, thème, toasts, dialogues, session)
+  App.jsx                  routes publiques et protégées
+  styles.css               système visuel « Aurore » (thèmes sombre et clair)
+  components/              mise en page, composants d'interface, bouton Google
+  infinity/                rendu de la page Notos Infinity envoyée par le serveur
+  lib/
+    api.js                 client HTTP, jetons, rafraîchissement de session
+    endpoints.js           tous les appels à l'API
+    auth.jsx               session utilisateur
+    i18n.jsx               français / anglais
+    classicSchema.js       schéma des réglages BotFarm classique
+    translations/          textes français et anglais
+  pages/                   un fichier par écran ou groupe d'écrans
+public/                    icône du site
+```
+
+## Limites connues
+
+- L'API réelle n'a pas pu être testée depuis la machine de développement : la connexion et les écrans authentifiés restent à vérifier avec un compte de test.
+- La connexion Google dépend du domaine autorisé dans Google Cloud. Sur un autre domaine, le bouton affiche un repli.
+- Les réglages avancés BotFarm (recherche, quêtes GuildFest, missions d'extravagance, familiers) sont signalés dans le formulaire mais se modifient encore dans l'ancienne interface.
+- Le paiement et les offres renvoient vers `https://notosapp.com`.
